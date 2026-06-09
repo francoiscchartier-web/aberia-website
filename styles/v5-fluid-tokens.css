@@ -9,7 +9,17 @@
 /* --- Font Loading ---
    Fonts loaded via Adobe Typekit (see Base.astro <link>).
    miller-display + degular served from Typekit CDN.
+   Adobe Handwriting Ernie self-hosted from /fonts (whisper voice).
    ----------------------------------------------------------------- */
+
+@font-face {
+  font-family: 'Adobe Handwriting Ernie';
+  src: url('/aberia-website/fonts/AdobeHandwritingErnie.woff2') format('woff2'),
+       url('/aberia-website/fonts/AdobeHandwritingErnie.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 
 /* --- Root Custom Properties ---
    ----------------------------------------------------------------- */
@@ -41,6 +51,7 @@
   /* === TYPOGRAPHY STACKS === */
   --font-display: 'Miller Display', Georgia, 'Times New Roman', serif;
   --font-body: 'Degular', Calibri, 'Helvetica Neue', Arial, sans-serif;
+  --font-handwriting: 'Adobe Handwriting Ernie', 'Caveat', 'Segoe Script', cursive;
 
   /* === FLUID TYPE SCALE ===
      Pattern: clamp(mobile-min, fluid-vw, desktop-max)

@@ -106,11 +106,11 @@
 
 /* Bridge whisper — centered, between sections, fluid */
 .whisper-bridge {
-  font-family: var(--font-display);
-  font-weight: 300;
-  font-style: italic;
-  font-size: var(--type-whisper-bridge);
-  line-height: 1.45;
+  font-family: var(--font-handwriting);
+  font-weight: 400;
+  font-style: normal;
+  font-size: calc(var(--type-whisper-bridge) * 1.15);
+  line-height: 1.55;
   text-align: center;
   max-width: var(--max-whisper);
   margin: 0 auto;
@@ -128,11 +128,11 @@
 
 /* Turn-to-camera whisper — left border, indented, fluid */
 .whisper-camera {
-  font-family: var(--font-display);
-  font-weight: 300;
-  font-style: italic;
-  font-size: var(--type-whisper-camera);
-  line-height: 1.45;
+  font-family: var(--font-handwriting);
+  font-weight: 400;
+  font-style: normal;
+  font-size: calc(var(--type-whisper-camera) * 1.15);
+  line-height: 1.55;
   border-left: var(--border-w-whisper) solid var(--border-whisper);
   padding-left: 20px;
   margin-left: 20px;
@@ -281,14 +281,32 @@
   transform: translateY(0);
 }
 
-/* Whisper-specific reveal — scale from center */
+/* Whisper-specific reveal — left-to-right clip-path sweep with 2s pause.
+   The wrapper itself stays neutral; the inner whisper text does the sweep. */
 [data-reveal="whisper"] {
-  transform: scale(0.97);
-  transition: opacity var(--duration-whisper) var(--ease-reveal),
-              transform var(--duration-whisper) var(--ease-reveal);
+  opacity: 1;
+  transform: none;
+  transition: none;
 }
 [data-reveal="whisper"].revealed {
-  transform: scale(1);
+  opacity: 1;
+  transform: none;
+}
+
+[data-reveal="whisper"] .whisper-bridge,
+.whisper-camera[data-reveal="whisper"] {
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+  -webkit-clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.4s var(--ease-reveal) 2s,
+              -webkit-clip-path 1.4s var(--ease-reveal) 2s,
+              opacity 1.4s var(--ease-reveal) 2s;
+}
+[data-reveal="whisper"].revealed .whisper-bridge,
+.whisper-camera[data-reveal="whisper"].revealed {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+  -webkit-clip-path: inset(0 0 0 0);
 }
 
 /* Stagger children */
@@ -299,9 +317,13 @@
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   [data-reveal],
-  [data-reveal="whisper"] {
+  [data-reveal="whisper"],
+  [data-reveal="whisper"] .whisper-bridge,
+  .whisper-camera[data-reveal="whisper"] {
     opacity: 1;
     transform: none;
+    clip-path: none;
+    -webkit-clip-path: none;
     transition: none;
   }
 }
@@ -665,4 +687,78 @@ a.text-link:hover {
   font-family: var(--font-body);
   font-size: var(--type-label);
   color: rgba(255, 255, 255, 0.3);
+}
+
+
+/* === MOBILE RESPONSIVE PASS ===
+   Targeted overrides for phones. Fluid clamps cover most cases;
+   this block fixes the floors that were too generous for ≤640px.
+   ----------------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  /* Hero vertical padding — recover screen real estate */
+  .section-padding-hero {
+    padding-top: clamp(56px, 18vw, 96px);
+    padding-bottom: clamp(40px, 12vw, 80px);
+  }
+
+  /* Hero headline — clamp floor was 48px, too large at ~360px */
+  .type-hero {
+    font-size: clamp(34px, 11vw, 56px);
+    letter-spacing: -0.01em;
+    line-height: 1.05;
+  }
+
+  /* Section H2 tightening */
+  .type-h2 {
+    font-size: clamp(22px, 7vw, 36px);
+    line-height: 1.15;
+  }
+
+  /* Monument stats — floor was 64px, crowds the cell */
+  .type-monument {
+    font-size: clamp(44px, 14vw, 96px);
+  }
+  .type-monument-secondary {
+    font-size: clamp(36px, 12vw, 72px);
+  }
+
+  /* Section vertical padding tighter */
+  .section-padding {
+    padding-top: clamp(40px, 8vw, 72px);
+    padding-bottom: clamp(40px, 8vw, 72px);
+  }
+
+  /* Whisper bridge — less vertical padding on phones */
+  .whisper-bridge {
+    padding-top: clamp(24px, 6vw, 40px);
+    padding-bottom: clamp(24px, 6vw, 40px);
+  }
+
+  /* Whisper camera — pull in indentation on small screens */
+  .whisper-camera {
+    margin-left: 0;
+    padding-left: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Section horizontal padding — recover edge space on small phones */
+  :root {
+    --space-section-x: clamp(16px, 5vw, 24px);
+  }
+
+  /* Footer grid: stack fully on very small phones (overrides the 2-col rule) */
+  .grid-4 {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  /* Buttons inside hero/CTA flex rows — full-width thumb targets */
+  .section-padding-hero .btn,
+  .section-padding-hero .btn-primary,
+  .section-padding-hero .btn-ghost {
+    flex: 1 1 100%;
+    text-align: center;
+  }
 }
